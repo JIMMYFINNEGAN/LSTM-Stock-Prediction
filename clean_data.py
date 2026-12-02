@@ -9,7 +9,7 @@ CLEAN_DIR = BASE_DIR / "cleaned_data"
 CLEAN_DIR.mkdir(exist_ok=True)
 
 START_DATE = "2000-01-01"
-MIN_DAYS = 65
+MIN_DAYS = 61
 
 PRICE_COLUMNS = ["Open", "High", "Low", "Close", "Adj Close"]
 NUMERIC_COLUMNS = PRICE_COLUMNS + ["Volume"]
