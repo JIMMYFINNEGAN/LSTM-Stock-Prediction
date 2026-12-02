@@ -1,0 +1,10 @@
+stocks/
+etfs/
+cleaned_data/
+prepared_data/
+__pycache__/
+.venv/
+venv/
+*.csv
+*.npy
+*.npz
