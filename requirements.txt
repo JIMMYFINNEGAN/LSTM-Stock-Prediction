@@ -6,3 +6,4 @@ chronos-forecasting>=2.0
 peft
 scikit-learn
 matplotlib
+transformers
