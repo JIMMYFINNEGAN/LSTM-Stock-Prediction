@@ -1,5 +1,7 @@
 A Specialist vs. a Generalist: Stock Market Prediction Using LSTM and Chronos-2
+
 1. Problem Statement
+
 In this experiment, I aim to predict whether a stock's price will increase based on its historical market data. To do this, I use a window of the previous 60 trading days to predict whether the stock's adjusted closing price will increase, decrease, or remain unchanged on the following trading day. Stock market prediction is a challenging deep learning problem due to the volatility, noise, and unpredictability of financial markets. I compare the performance of a specialist LSTM model trained from scratch against a pretrained generalist Chronos-2 Small model adapted through fine-tuning. The objective is to determine whether a smaller, task-specific model can outperform a significantly larger, general-purpose time-series foundation model in both predictive performance and computational efficiency.
 
 2. Dataset and Preprocessing
@@ -25,6 +27,7 @@ Each input sequence consists of 60 consecutive trading days containing these fiv
 The target variable is binary:
 
 1: The adjusted closing price increases on the following trading day.
+
 0: The adjusted closing price decreases or remains unchanged on the following trading day.
 
 2.4 Normalization
