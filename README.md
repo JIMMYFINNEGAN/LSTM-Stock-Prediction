@@ -1,25 +1,38 @@
 A Specialist vs. a Generalist: Stock Market Prediction Using LSTM and Chronos-2
 1. Problem Statement
 In this experiment, I aim to predict whether a stock's price will increase based on its historical market data. To do this, I use a window of the previous 60 trading days to predict whether the stock's adjusted closing price will increase, decrease, or remain unchanged on the following trading day. Stock market prediction is a challenging deep learning problem due to the volatility, noise, and unpredictability of financial markets. I compare the performance of a specialist LSTM model trained from scratch against a pretrained generalist Chronos-2 Small model adapted through fine-tuning. The objective is to determine whether a smaller, task-specific model can outperform a significantly larger, general-purpose time-series foundation model in both predictive performance and computational efficiency.
+
 2. Dataset and Preprocessing
+   
 2.1 Dataset
 The dataset used for this project is the Stock Market Dataset available on Kaggl. The stock portion of the original dataset contains 5,884 stocks and 24,197,442 daily observations, with historical data extending through April 1, 2020. Each observation contains the date, opening price, highest price, lowest price, closing price, adjusted closing price, and trading volume. This dataset was selected because of its size and diversity. Rather than training a model on an individual stock, I wanted to train a single model across thousands of stocks to identify general patterns in stock price movements.
+
 2.2 Data Cleaning
+
 Before training, I explored the dataset to identify missing values, invalid prices, inconsistent price measurements, and other potential issues. Approximately 4.93% of the original observations contained invalid prices, with the majority of these occurring before 2000. I decided to remove all observations before January 1, 2000, which eliminated approximately 99.5% of the invalid price observations. I then flagged remaining observations containing missing numerical values, zero or negative prices, inconsistent OHLC (Open, High, Low, Close) values, or negative trading volume. Invalid observations were marked rather than simply deleted to prevent the creation of sequences containing gaps in historical data. Stocks without sufficient consecutive valid observations were also excluded. Zero-volume observations and extreme returns were kept at this stage because they were not necessarily errors. After cleaning, the dataset contained 5,813 stocks and 18,360,450 valid daily observations, retaining approximately 75.88% of the original data.
+
 2.3 Feature Engineering
+
 Because stock prices vary significantly between companies, I decided to use relative measurements rather than raw prices. This allows the model to learn patterns across different stocks without being heavily influenced by their individual price levels. Adjusted closing prices were used when calculating returns across trading days to account for corporate events such as stock splits and dividends. Five input features were calculated from the original dataset:
+
 Daily Return: Percentage change in adjusted closing price from the previous trading day.
 Opening Gap: Percentage change between the previous adjusted closing price and the current adjusted opening price.
 Intraday Return: Percentage change between the opening and closing prices of the current trading day.
 Daily Range: Difference between the highest and lowest daily prices relative to the opening price.
 Relative Volume: Current trading volume relative to the average trading volume of the previous 20 trading days, minus one.
 Each input sequence consists of 60 consecutive trading days containing these five features, resulting in an input shape of 60 × 5.
+
 The target variable is binary:
+
 1: The adjusted closing price increases on the following trading day.
 0: The adjusted closing price decreases or remains unchanged on the following trading day.
+
 2.4 Normalization
+
 After calculating the input features, I performed another audit of the data and discovered several extreme outliers that could negatively affect model training and normalization. To reduce their influence, I clipped each feature at its 0.1st and 99.9th percentiles. I then standardized each feature by subtracting its mean and dividing by its standard deviation. Both the clipping thresholds and normalization statistics were calculated exclusively from the training data and then applied to the training, validation, and testing datasets. This was done to prevent information from the validation and testing periods from influencing the training process.
+
 2.5 Dataset Splitting
+
 Because stock market data is time-dependent, I split the dataset chronologically rather than randomly. This ensures that the models are trained on historical data and evaluated on future observations. The trading calendar was divided into 70% training, 15% validation, and 15% testing periods. However, because the number of available stocks increased over time, the actual percentages of sequences differed from these initial proportions. I also used the NYSE trading calendar to verify that sequences contained consecutive trading sessions, accounting for weekends and market holidays.
 After feature engineering, sequence validation, and preprocessing, the final dataset contained 5,776 stocks and 17,403,041 valid sequences.
 Dataset
