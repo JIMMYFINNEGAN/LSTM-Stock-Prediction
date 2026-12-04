@@ -8,3 +8,4 @@ venv/
 *.csv
 *.npy
 *.npz
+prepared_data.zip

@@ -1,0 +1,8 @@
+numpy
+pandas
+pandas_market_calendars
+torch
+chronos-forecasting>=2.0
+peft
+scikit-learn
+matplotlib
