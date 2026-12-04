@@ -9,3 +9,5 @@ venv/
 *.npy
 *.npz
 prepared_data.zip
+
+prepared_data.zip

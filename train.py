@@ -20,7 +20,7 @@ BATCH_SIZE = 1024
 LEARNING_RATE = 0.001
 MAX_EPOCHS = 20
 PATIENCE = 3
-NOISE_STD = 0.01
+NOISE_STD = 0.05
 
 
 def set_seed():
@@ -116,7 +116,7 @@ def main():
     # Model and training configuration
     model = StockLSTM().to(device)
     criterion = nn.CrossEntropyLoss()
-    optimizer = torch.optim.RMSprop(model.parameters(), lr=args.lr, weight_decay=0.0001)
+    optimizer = torch.optim.RMSprop(model.parameters(), lr=args.lr)
 
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
         optimizer, mode="min", factor=0.5, patience=1
