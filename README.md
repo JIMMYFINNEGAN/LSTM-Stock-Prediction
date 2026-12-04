@@ -8,7 +8,7 @@ In this experiment, I aim to predict whether a stock's price will increase based
 
 ### 2.1 Dataset
 
-The dataset used for this project is the [Stock Market Dataset](https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset) available on Kaggl. The stock portion of the original dataset contains 5,884 stocks and 24,197,442 daily observations, with historical data extending through April 1, 2020. Each observation contains the date, opening price, highest price, lowest price, closing price, adjusted closing price, and trading volume. This dataset was selected because of its size and diversity. Rather than training a model on an individual stock, I wanted to train a single model across thousands of stocks to identify general patterns in stock price movements.
+The dataset used for this project is the [Stock Market Dataset](https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset) available on Kaggle under the CC0 license, allowing it to be freely used for research. The stock portion of the original dataset contains 5,884 stocks and 24,197,442 daily observations, with historical data extending through April 1, 2020. Each observation contains the date, opening price, highest price, lowest price, closing price, adjusted closing price, and trading volume. This dataset was selected because of its size and diversity. Rather than training a model on an individual stock, I wanted to train a single model across thousands of stocks to identify general patterns in stock price movements.
 
 ### 2.2 Data Cleaning
 
@@ -93,7 +93,7 @@ Papers:
 
 ### 5.1 Model Architecture
 
-I chose a Long Short-Term Memory (LSTM) network as my specialist model because LSTMs are designed to process sequential data and can learn relationships between observations over time. Based on the research by Fischer and Krauss, I initially implemented a relatively small architecture consisting of a single LSTM layer with 25 hidden units. Given the amount of noise in financial data, I wanted to avoid using an unnecessarily complex model that could be more susceptible to overfitting.
+I chose a Long Short-Term Memory (LSTM) network as my specialist model because LSTMs are designed to process sequential data and can learn relationships between observations over time. Based on the research by Fischer and Krauss, I initially implemented a relatively small architecture consisting of a single LSTM layer with 25 hidden units. Given the amount of noise in financial data, I wanted to avoid using an unnecessarily complex model that could be more susceptible to overfitting. An important property of this problem is that the model should not depend on the absolute price of a stock. By using relative price changes and relative trading volume instead of raw values, the model can identify similar patterns across stocks with different prices and trading volumes. The chronological order of observations must be preserved because the relationships between consecutive trading days are important to the prediction.
 
 The final model architecture consists of:
 
@@ -122,7 +122,7 @@ The final training configuration was:
 - Gradient clipping: 1.0
 - Random seed: 42
 
-I used a ReduceLROnPlateau learning rate scheduler that reduced the learning rate by a factor of 0.5 when the validation loss stopped improving. Early stopping was implemented to terminate training after three consecutive epochs without improvement in validation loss. The model weights associated with the lowest validation loss were saved for final evaluation.
+I used a ReduceLROnPlateau learning rate scheduler that reduced the learning rate by a factor of 0.5 when the validation loss stopped improving. Early stopping was implemented to terminate training after three consecutive epochs without improvement in validation loss. The model weights associated with the lowest validation loss were saved for final evaluation. I selected ReduceLROnPlateau because I wanted the learning rate to decrease based on validation performance rather than decreasing it at predetermined epochs when the model might still be improving.
 
 ### 5.3 Data Augmentation and Regularization
 
@@ -132,13 +132,13 @@ To improve generalization, I applied Gaussian noise to the normalized input feat
 
 I conducted five training experiments to investigate how different architectural and regularization choices affected model performance. Each experiment modified a specific aspect of the original configuration while keeping the remaining settings consistent.
 
-| **Experiment** | **Hidden Size** | **Dropout** | **Weight Decay** | **Gaussian Noise Standard Deviation** |
-| -------------- | --------------- | ----------- | ---------------- | ------------------------------------- |
-| 1              | 25              | 0.1         | 0                | 0.01                                  |
-| 2              | 25              | 0.1         | 0.0001           | 0.01                                  |
-| 3              | 25              | 0.2         | 0                | 0.01                                  |
-| 4              | 50              | 0.1         | 0                | 0.01                                  |
-| 5              | 25              | 0.1         | 0                | 0.05                                  |
+| **Experiment** | **Hidden Size** | **Dropout** | **Weight Decay** | **Gaussian Noise Standard Deviation** | **Best Validation Loss**
+| -------------- | --------------- | ----------- | ---------------- | ------------------------------------- | ------------------------
+| 1              | 25              | 0.1         | 0                | 0.01                                  | 0.681506
+| 2              | 25              | 0.1         | 0.0001           | 0.01                                  | 0.682722
+| 3              | 25              | 0.2         | 0                | 0.01                                  | 0.681489
+| 4              | 50              | 0.1         | 0                | 0.01                                  | 0.681913
+| 5              | 25              | 0.1         | 0                | 0.05                                  | **0.681486**
 
 Adding L2 regularization through weight decay did not improve validation performance. Increasing dropout from 0.1 to 0.2 produced similar results to the original configuration. Increasing the hidden size from 25 to 50 improved training accuracy but did not produce a corresponding improvement in validation performance, suggesting that the larger model was more susceptible to overfitting. Increasing the standard deviation of the Gaussian noise from 0.01 to 0.05 produced the lowest observed validation loss among the experiments. Although the improvement over some of the other configurations was minimal, I selected this configuration as my final specialist model because it achieved the lowest observed validation loss while maintaining a small architecture.
 
@@ -267,6 +267,7 @@ There are several limitations to this experiment:
 - Hyperparameter tuning was limited to a relatively small number of experiments using a single random seed.
 - Clipping extreme feature values reduces the influence of outliers but does not guarantee that all remaining observations or target labels are free from data errors.
 - Classification accuracy does not necessarily translate into trading profitability because transaction costs, the magnitude of price movements, and investment risk are not considered.
+- It is unknown whether Chronos-2 encountered any of the financial data used in this experiment during its original pretraining.
 
 ### 8.3 Future Improvements
 
