@@ -386,6 +386,42 @@ python plot_results.py
 
 This script generates the training curves, classification performance comparisons, ROC curves, confusion matrices, parameter comparisons, and inference time comparisons. The figures are saved in the `figures` directory.
 
+### 9.9 HPC Job Scripts
+
+I conducted the training and evaluation experiments using
+JupyterLab on Tennessee Tech's HPC with an NVIDIA A100
+40GB GPU, 4 CPU cores, and 32GB of system memory.
+
+I included three Slurm job scripts to reproduce the experiments
+without requiring an interactive JupyterLab session. The scripts
+assume the Python virtual environment is located at
+`../ai4200-p1` relative to the project directory. The account
+and environment path may need to be adjusted for other users.
+
+To train the LSTM:
+
+```bash
+sbatch train_lstm.sh
+```
+
+To fine-tune Chronos-2:
+
+```bash
+sbatch train_chronos.sh
+```
+
+After both training jobs have completed, evaluate both models:
+
+```bash
+sbatch evaluate.sh
+```
+
+All three scripts passed Bash syntax checks and Slurm
+submission validation. The Python environment and GPU
+availability were also verified. The original experiments
+were conducted through JupyterLab, and the batch scripts
+were not used to repeat the full experiments.
+
 ## 10. Repository Structure
 
 - `clean_data.py`: Cleans the original stock market dataset and identifies invalid observations.
