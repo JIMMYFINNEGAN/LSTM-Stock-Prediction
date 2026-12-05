@@ -422,6 +422,16 @@ availability were also verified. The original experiments
 were conducted through JupyterLab, and the batch scripts
 were not used to repeat the full experiments.
 
+### 9.10 Quick Reproducibility Check
+
+After completing the data preparation steps, both saved models can be evaluated without retraining. To quickly verify that the models load correctly and produce predictions, run:
+
+```bash
+python evaluate.py --benchmark
+```
+
+This evaluates both models on the same 10,000 randomly selected validation examples using a fixed random seed of 42. This provides a quick way to verify that the evaluation pipeline works without running the full test set evaluation.
+
 ## 10. Repository Structure
 
 - `clean_data.py`: Cleans the original stock market dataset and identifies invalid observations.
